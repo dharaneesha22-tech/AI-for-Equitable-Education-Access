@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EduPredict AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">AI</div>
+            <div>
+                <h2>EduPredict</h2>
+                <span>Student Intelligence</span>
+            </div>
+        </div>
+
+        <nav>
+            <a class="active">
+                <span>📊</span> Dashboard
+            </a>
+
+            <a>
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a>
+                <span>📈</span> Analytics
+            </a>
+
+            <a>
+                <span>🎯</span> Recommendations
+            </a>
+
+            <a>
+                <span>⚙️</span> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI Model Online
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- HEADER -->
+        <header class="header">
+
+            <div>
+                <p class="welcome">WELCOME BACK 👋</p>
+                <h1>Student Performance Dashboard</h1>
+            </div>
+
+            <div class="profile">
+                <div class="notification">🔔</div>
+
+                <div class="avatar">
+                    DS
+                </div>
+
+                <div>
+                    <strong>Teacher</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- STAT CARDS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">👨‍🎓</div>
+                <div>
+                    <span>Total Students</span>
+                    <h2>128</h2>
+                    <small>+12% this month</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">📈</div>
+                <div>
+                    <span>Average Score</span>
+                    <h2>78.6%</h2>
+                    <small>+5.4% improvement</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <div>
+                    <span>At Risk</span>
+                    <h2>17</h2>
+                    <small>Need attention</small>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">🎯</div>
+                <div>
+                    <span>Prediction Accuracy</span>
+                    <h2>91.4%</h2>
+                    <small>AI confidence</small>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CONTENT GRID -->
+        <section class="dashboard-grid">
+
+            <!-- PREDICTION FORM -->
+            <div class="panel prediction-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="section-label">AI PREDICTION</span>
+                        <h2>Predict Student Performance</h2>
+                    </div>
+
+                    <div class="ai-badge">
+                        ✨ AI Powered
+                    </div>
+                </div>
+
+
+                <form id="predictionForm">
+
+                    <div class="form-grid">
+
+                        <div class="input-group">
+                            <label>Attendance (%)</label>
+                            <input
+                                type="number"
+                                id="attendance"
+                                min="0"
+                                max="100"
+                                placeholder="e.g. 85"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Study Hours / Day</label>
+                            <input
+                                type="number"
+                                id="study_hours"
+                                min="0"
+                                max="24"
+                                step="0.1"
+                                placeholder="e.g. 3.5"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Assignment Score</label>
+                            <input
+                                type="number"
+                                id="assignment_score"
+                                min="0"
+                                max="100"
+                                placeholder="e.g. 80"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Quiz Score</label>
+                            <input
+                                type="number"
+                                id="quiz_score"
+                                min="0"
+                                max="100"
+                                placeholder="e.g. 75"
+                                required>
+                        </div>
+
+                        <div class="input-group full">
+                            <label>Previous Exam Score</label>
+                            <input
+                                type="number"
+                                id="previous_score"
+                                min="0"
+                                max="100"
+                                placeholder="e.g. 78"
+                                required>
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="predict-btn">
+                        <span>✨</span>
+                        Analyze Student
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- RESULT -->
+            <div class="panel result-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="section-label">PREDICTION RESULT</span>
+                        <h2>AI Analysis</h2>
+                    </div>
+                </div>
+
+                <div id="resultArea" class="result-empty">
+
+                    <div class="result-icon">
+                        🤖
+                    </div>
+
+                    <h3>Ready for Analysis</h3>
+
+                    <p>
+                        Enter student information to generate
+                        an AI-powered performance prediction.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHART SECTION -->
+        <section class="bottom-grid">
+
+            <div class="panel chart-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="section-label">ANALYTICS</span>
+                        <h2>Performance Overview</h2>
+                    </div>
+                </div>
+
+                <canvas id="performanceChart"></canvas>
+
+            </div>
+
+
+            <div class="panel insight-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <span class="section-label">SMART INSIGHTS</span>
+                        <h2>AI Recommendations</h2>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">📚</div>
+                    <div>
+                        <strong>Personalized Learning</strong>
+                        <p>Focus on weak subjects and practice regularly.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">⏱️</div>
+                    <div>
+                        <strong>Study Consistency</strong>
+                        <p>Maintain a consistent daily study routine.</p>
+                    </div>
+                </div>
+
+                <div class="insight">
+                    <div class="insight-icon">🎯</div>
+                    <div>
+                        <strong>Goal Tracking</strong>
+                        <p>Monitor progress toward your target score.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
